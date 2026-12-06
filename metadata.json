@@ -1,0 +1,6 @@
+{
+  "name": "نماز و اذان — Namaz Companion",
+  "description": "RTL Urdu Namaz companion with dual Azan alarms, AI photo-verified prayer streak, Hanafi/Shia Wuzu & Namaz guides, and daily Hadith.",
+  "requestFramePermissions": ["camera", "geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
