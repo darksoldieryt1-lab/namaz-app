@@ -1,0 +1,44 @@
+name: Build Namaz Android APK
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Install & Build Web
+        run: |
+          npm install
+          npm run build
+
+      - name: Sync Capacitor Android
+        run: npx cap sync android
+
+      - name: Set App Name
+        run: |
+          node -e "const fs=require('fs'),p='android/app/src/main/res/values/strings.xml';let s=fs.readFileSync(p,'utf8').replace(/<string name=\"app_name\">.*?<\/string>/,'<string name=\"app_name\">Muslim Prayer Times</string>').replace(/<string name=\"title_activity_main\">.*?<\/string>/,'<string name=\"title_activity_main\">Muslim Prayer Times</string>');fs.writeFileSync(p,s);"
+
+      - name: Build Debug APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: muslim-prayer-times-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
